@@ -1033,3 +1033,7 @@ msgstr ""
 msgctxt "#31927"
 msgid "Episodes"
 msgstr ""
+
+msgctxt "#31928"
+msgid "Search results"
+msgstr ""

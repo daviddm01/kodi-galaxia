@@ -90,3 +90,102 @@ try {
 } finally {
     $veil.Dispose()
 }
+
+$width = 16
+$height = 240
+$fadeStart = 130
+$topVeil = [System.Drawing.Bitmap]::new($width, $height)
+try {
+    for ($y = 0; $y -lt $height; $y++) {
+        $t = [Math]::Max(0.0, ($y - $fadeStart) / ($height - 1 - $fadeStart))
+        $alpha = [int](217 * (1 - $t * $t * (3 - 2 * $t)))
+        $color = [System.Drawing.Color]::FromArgb($alpha, 0, 0, 0)
+        for ($x = 0; $x -lt $width; $x++) {
+            $topVeil.SetPixel($x, $y, $color)
+        }
+    }
+    $topVeil.Save((Join-Path $media 'velo-alto.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+} finally {
+    $topVeil.Dispose()
+}
+
+function Write-Icon($name, [scriptblock]$draw) {
+    Write-Png (Join-Path $media "ico-$name.png") 96 96 {
+        param($graphics)
+        $pen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, 7)
+        $pen.StartCap = 'Round'
+        $pen.EndCap = 'Round'
+        $pen.LineJoin = 'Round'
+        try { & $draw $graphics $pen }
+        finally { $pen.Dispose() }
+    }
+}
+
+Write-Icon 'peliculas' {
+    param($graphics, $pen)
+    $graphics.DrawRectangle($pen, 10, 39, 76, 46)
+    $graphics.DrawLine($pen, 10, 54, 86, 54)
+    $graphics.DrawPolygon($pen, [System.Drawing.Point[]]@(
+        [System.Drawing.Point]::new(10, 39)
+        [System.Drawing.Point]::new(85, 23)
+        [System.Drawing.Point]::new(82, 9)
+        [System.Drawing.Point]::new(7, 25)
+    ))
+    $graphics.DrawLine($pen, 28, 21, 39, 33)
+    $graphics.DrawLine($pen, 53, 15, 64, 27)
+}
+
+Write-Icon 'series' {
+    param($graphics, $pen)
+    $screen = New-RoundedPath 9 13 78 53 9
+    try { $graphics.DrawPath($pen, $screen) }
+    finally { $screen.Dispose() }
+    $graphics.DrawLine($pen, 48, 66, 48, 83)
+    $graphics.DrawLine($pen, 26, 83, 70, 83)
+}
+
+Write-Icon 'seguir' {
+    param($graphics, $pen)
+    $graphics.DrawEllipse($pen, 9, 9, 78, 78)
+    $graphics.DrawPolygon($pen, [System.Drawing.Point[]]@(
+        [System.Drawing.Point]::new(40, 31)
+        [System.Drawing.Point]::new(64, 48)
+        [System.Drawing.Point]::new(40, 65)
+    ))
+}
+
+Write-Icon 'medias' {
+    param($graphics, $pen)
+    $graphics.DrawEllipse($pen, 9, 9, 78, 78)
+    $graphics.DrawLines($pen, [System.Drawing.Point[]]@(
+        [System.Drawing.Point]::new(48, 25)
+        [System.Drawing.Point]::new(48, 48)
+        [System.Drawing.Point]::new(64, 56)
+    ))
+}
+
+Write-Icon 'telenovelas' {
+    param($graphics, $pen)
+    $heart = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    try {
+        $heart.AddBezier(48, 83, 39, 75, 9, 55, 9, 35)
+        $heart.AddBezier(9, 35, 9, 12, 35, 7, 48, 26)
+        $heart.AddBezier(48, 26, 61, 7, 87, 12, 87, 35)
+        $heart.AddBezier(87, 35, 87, 55, 57, 75, 48, 83)
+        $heart.CloseFigure()
+        $graphics.DrawPath($pen, $heart)
+    } finally {
+        $heart.Dispose()
+    }
+}
+
+Write-Icon 'mas' {
+    param($graphics, $pen)
+    foreach ($y in 9, 54) {
+        foreach ($x in 9, 54) {
+            $square = New-RoundedPath $x $y 33 33 6
+            try { $graphics.DrawPath($pen, $square) }
+            finally { $square.Dispose() }
+        }
+    }
+}

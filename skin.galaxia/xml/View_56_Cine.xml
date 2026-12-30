@@ -76,6 +76,15 @@
 				<visible>!ListItem.IsParentFolder</visible>
 			</control>
 			<control type="image">
+				<left>800</left>
+				<top>0</top>
+				<width>1120</width>
+				<height>240</height>
+				<texture>galaxia/velo-alto.png</texture>
+				<aspectratio>stretch</aspectratio>
+				<visible>!ListItem.IsParentFolder</visible>
+			</control>
+			<control type="image">
 				<left>80</left>
 				<top>115</top>
 				<width>620</width>

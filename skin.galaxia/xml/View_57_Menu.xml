@@ -11,15 +11,6 @@
 				<font>font52_title</font>
 				<label>$VAR[GalaxiaSectionTitle]</label>
 			</control>
-			<control type="label">
-				<left>82</left>
-				<top>184</top>
-				<width>1550</width>
-				<height>35</height>
-				<font>font27</font>
-				<label>$INFO[Container.FolderName]</label>
-				<visible>ListItem.IsParentFolder</visible>
-			</control>
 		</control>
 		<control type="panel" id="57">
 			<left>80</left>

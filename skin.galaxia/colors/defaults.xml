@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
 	<color name="primary_background">FF808080</color>
-	<color name="secondary_background">331E2C40</color>
-	<color name="dialog_tint">FF141C2B</color>
+	<color name="secondary_background">33303030</color>
+	<color name="dialog_tint">FF1A1A1A</color>
 	<color name="background">FF000000</color>
 	<color name="bg_image">FF909090</color>
 	<color name="bg_overlay">30FFFFFF</color>

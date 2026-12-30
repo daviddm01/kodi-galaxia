@@ -807,11 +807,11 @@
 		<value condition="$EXP[palantir_rating]">$INFO[ListItem.Rating]</value>
 	</variable>
 	<variable name="GalaxiaDuration">
-		<value condition="!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating]">$INFO[ListItem.Duration, · ]</value>
-		<value>$INFO[ListItem.Duration]</value>
+		<value condition="$EXP[palantir_duration] + [!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating]]">$INFO[ListItem.Duration(mins), · , min]</value>
+		<value condition="$EXP[palantir_duration]">$INFO[ListItem.Duration(mins),, min]</value>
 	</variable>
 	<variable name="GalaxiaGenre">
-		<value condition="!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating] | !String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Genre, · ]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating] | $EXP[palantir_duration]">$INFO[ListItem.Genre, · ]</value>
 		<value>$INFO[ListItem.Genre]</value>
 	</variable>
 	<variable name="GalaxiaVideoTitle">
@@ -824,8 +824,13 @@
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="GalaxiaSectionTitle">
-		<value condition="ListItem.IsParentFolder">$LOCALIZE[31921]</value>
-		<value>$INFO[Container.FolderName]</value>
+		<value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.palantir3/?5WYm9yMylGduFGbhBnLvVGZpZnLul2Z1xGcvMnbvRGZh9SZt9Gav8iOsFWajVGczdCI6ICdyFmbhZmIgwyJzVGbpZ2JgojI05WZ052bjJCIscSduVWbnAiOi42bpR3YhJye9dyYzFGIkl2XtVGdpBSeiBiUFRkUPBCIwITPkl2X15WZtBSZyVGa3Byc15WZtBSbvJnZgQnch5WYmxCbxNHLu92YpxibvlGdjFGLsVmYhxGI0NWZsV2cnAiOiwWczJCIscSXS9ETPN0LbNXYsV3YtOMblBVXwAzNkZmZmZGIS9ETPN0WnAiOiQ3bsBnIgwCMgojIldWYwJCIscSXS9ETPN0LbNXYsV3YtOMblBVXwAzNkZmZmZGIS9ETPN0WnAiOiwWZiFGbiACLncmbw5ychxWdjlGblB3LhlGZl12LzV2YyV3bzVmcvMjcpRnbhxWYw5yblRWa25ibpdWdsB3Lz52bkRWYvUWbvh2LvoDbhl2YlB3cnAiOi42bjlmIgwyJml2ZuQnch)">$LOCALIZE[31909]</value>
+		<value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.palantir3/?m9yMylGduFGbhBnLvVGZpZnLul2Z1xGcvMnbvRGZh9SZt9Gav8iOsFWajVGczdCI6ICdyFmbhZmIgwyJzVGbpZ2JgojI05WZ052bjJCIscSduVWbnAiOi42bpR3YhJyeQfnM2chBCZp9VblRXagknYgIVREJ1TgACM00DZp9VduVWbgUmclh2dgMXduVWbg02byZGI0JXYuFmZswWczxibvNWas42bpR3YhxCblJWYsBCdjVGblN3JgojIsF3ciACLn0lUPx0TD9yWzVWayV2UdBDM3QmZmZmZgI1TM90QbdCI6ICdvxGciACLwAiOiU2ZhBnIgwyJdJ1TM90Qvs1cllmclNVXwAzNkZmZmZGIS9ETPN0WnAiOiwWZiFGbiACLncmbw5ycllmclN3LhlGZl12LzV2YyV3bzVmcvMjcpRnbhxWYw5yblRWa25ibpdWdsB3Lz52bkRWYvUWbvh2LvoDbhl2YlB3cnAiOi42bjlmIgwyJml2ZuQnch5WY)">$LOCALIZE[31910]</value>
+		<value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.palantir3/?5WYm9yMylGduFGbhBnLvVGZpZnLul2Z1xGcvMnbvRGZh9SZt9Gav8iOsFWajVGczdCI6ICdyFmbhZmIgwyJzVGbpZ2JgojI05WZ052bjJCIscSduVWbnAiOi42bpR3YhJyeQfnM2chBCZp9VblRXagknYgIVREJ1TgAzM9QWafVnbl1GIlJXZodHIzVnbl1GIt9mcmBCdyFmbhZGLsF3cs42bjlGLu9Wa0NWYswWZiFGbgQ3YlxWZzdCI6ICbxNnIgwyJdJ1TM90Qvs1chxWZ29mblxWZU1FMwcDZmZmZmBiUPx0TDt1JgojI09GbwJCIsADI6ISZnFGciACLn0lUPx0TD9yWzFGblZ3buVGblRVXwAzNkZmZmZGIS9ETPN0WnAiOiwWZiFGbiACLncmbw5ycllmclN3LhlGZl12LzV2YyV3bzVmcvMjcpRnbhxWYw5yblRWa25ibpdWdsB3Lz52bkRWYvUWbvh2LvoDbhl2YlB3cnAiOi42bjlmIgwyJml2ZuQnch)">$LOCALIZE[31913]</value>
+		<value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.palantir3/)">$LOCALIZE[31914]</value>
+		<value condition="String.IsEqual(Container.FolderPath,plugin://plugin.video.palantir3/?ZpZnLul2Z1xGcvMnbvRGZh9SZt9Gav8iOsFWajVGczdCI6ICdyFmbhZmIgwyJzVGbpZ2JgojI05WZ052bjJCIscyMyF2YzVnYnAiOi42bpR3YhJye03JzVCIyF2YzVnYlJHInAiOiwWczJCIscSXS9ETPN0Lb9Gb1RXrDTHIy9GcgIXYjNXdC1FMwcDZmZmZmBiUPx0TDt1JgojI09GbwJCIsADI6ISZnFGciACLn0lUPx0TD9yWvxWd016w0BicvBHIyF2YzVnQdBDM3QmZmZmZgI1TM90QbdCI6ICblJWYsJCIscyZuBnLyF2YzVnYlJ3LhlGZl12LzV2YyV3bzVmcvMjcpRnbhxWYw5yblRWa25ibpdWdsB3Lz52bkRWYvUWbvh2LvoDbhl2YlB3cnAiOi42bjlmIgwyJml2ZuQnch5WYm9yMylGduFGbhBnLvVG)">$LOCALIZE[31928]</value>
+		<value condition="!ListItem.IsParentFolder">$INFO[ListItem.Label]</value>
+		<value>$LOCALIZE[31921]</value>
 	</variable>
 	<variable name="GalaxiaSearchIconColor">
 		<value condition="Control.HasFocus(9001)">black</value>
