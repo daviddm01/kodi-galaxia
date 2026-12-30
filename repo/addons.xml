@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+  <addon id="repository.galaxia" version="1.0.0" name="Repositorio Galaxia" provider-name="daviddm01">
+    <extension point="xbmc.addon.repository">
+      <dir>
+        <info>https://raw.githubusercontent.com/daviddm01/kodi-galaxia/main/repo/addons.xml</info>
+        <checksum verify="sha256">https://raw.githubusercontent.com/daviddm01/kodi-galaxia/main/repo/addons.xml.sha256</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/daviddm01/kodi-galaxia/main/repo/</datadir>
+        <hashes>sha256</hashes>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <platform>all</platform>
+      <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+      <summary lang="es_ES">Instala y actualiza el skin Galaxia.</summary>
+      <summary lang="en_GB">Installs and updates the Galaxia skin.</summary>
+      <description lang="es_ES">Instala y actualiza el skin Galaxia.</description>
+      <description lang="en_GB">Installs and updates the Galaxia skin.</description>
+      <assets>
+        <icon>icon.png</icon>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="skin.galaxia" version="1.0.1" name="Galaxia" provider-name="daviddm01, basado en Estuary (phil65, Ichabod Fletchman)">
+    <requires>
+      <import addon="xbmc.gui" version="5.17.0" />
+    </requires>
+    <extension point="xbmc.gui.skin" debugging="false">
+      <res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
+      <res width="1920" height="1280" aspect="3:2" default="false" folder="xml" />
+      <res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+      <res width="2040" height="1080" aspect="17:9" default="false" folder="xml" />
+      <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+      <res width="2560" height="1080" aspect="21:9" default="false" folder="xml" />
+      <res width="2338" height="1080" aspect="19.5:9" default="false" folder="xml" />
+      <res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <platform>all</platform>
+      <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+      <source>https://github.com/daviddm01/kodi-galaxia</source>
+      <assets>
+        <icon>resources/icon.png</icon>
+        <fanart>resources/fanart.jpg</fanart>
+      </assets>
+      <summary lang="es_ES">Inicio con una fila de tarjetas sobre una galaxia en movimiento.</summary>
+      <summary lang="en_GB">Home screen with a row of cards over a moving galaxy.</summary>
+      <description lang="es_ES">Skin para la tele con fondo de galaxia, tarjetas grandes y foco dorado. Versión modificada de Estuary.</description>
+      <description lang="en_GB">TV skin with a galaxy background, large cards and golden focus. Modified version of Estuary.</description>
+    </extension>
+  </addon>
+</addons>

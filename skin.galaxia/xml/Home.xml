@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture>special://skin/extras/backgrounds/galaxia.jpg</texture>
+			<visible>![Player.HasVideo | [Player.HasAudio + Visualisation.Enabled]]</visible>
+			<animation type="Conditional" condition="true" pulse="true">
+				<effect type="zoom" start="106" end="118" center="auto" time="30000" tween="sine" easing="inout" />
+				<effect type="slide" start="0,0" end="40,20" time="30000" tween="sine" easing="inout" />
+			</animation>
+		</control>
+		<control type="list" id="9000">
+			<left>80</left>
+			<top>440</top>
+			<width>1840</width>
+			<height>300</height>
+			<orientation>horizontal</orientation>
+			<scrolltime>150</scrolltime>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<ondown>noop</ondown>
+			<onup>700</onup>
+			<itemlayout width="224" height="300">
+				<include content="GalaxiaCard">
+					<param name="width" value="208" />
+					<param name="height" value="116" />
+					<param name="art_size" value="70" />
+					<param name="center_x" value="120" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="307" height="300">
+				<control type="group">
+					<width>307</width>
+					<height>300</height>
+					<animation effect="zoom" start="71.5" end="100" center="161.5,120" time="150" tween="sine" easing="out">Focus</animation>
+					<control type="image">
+						<left>0</left>
+						<top>22.5</top>
+						<width>323</width>
+						<height>195</height>
+						<texture colordiffuse="accent_text">galaxia/halo.png</texture>
+						<visible>Control.HasFocus(9000)</visible>
+					</control>
+					<include content="GalaxiaCard">
+						<param name="width" value="291" />
+						<param name="height" value="163" />
+						<param name="art_size" value="98" />
+						<param name="center_x" value="161.5" />
+					</include>
+					<control type="label">
+						<left>8</left>
+						<top>224</top>
+						<width>307</width>
+						<height>52</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>font30_title</font>
+						<shadowcolor>CC000000</shadowcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>true</scroll>
+						<visible>Control.HasFocus(9000)</visible>
+					</control>
+				</control>
+			</focusedlayout>
+			<content sortby="lastused" sortorder="descending" target="videos">addons://sources/video/</content>
+			<content>
+				<item>
+					<label>$LOCALIZE[10134]</label>
+					<thumb>icons/sidemenu/favourites.png</thumb>
+					<onclick>ActivateWindow(favouritesbrowser)</onclick>
+					<visible>Integer.IsGreater(Container(9000).NumItems,0) | !Container(9000).IsUpdating</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[342]</label>
+					<thumb>icons/sidemenu/movies.png</thumb>
+					<onclick>ActivateWindow(videos,videodb://movies/titles/,return)</onclick>
+					<visible>Library.HasContent(movies)</visible>
+					<visible>Integer.IsGreater(Container(9000).NumItems,0) | !Container(9000).IsUpdating</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[20343]</label>
+					<thumb>icons/sidemenu/tv.png</thumb>
+					<onclick>ActivateWindow(videos,videodb://tvshows/titles/,return)</onclick>
+					<visible>Library.HasContent(tvshows)</visible>
+					<visible>Integer.IsGreater(Container(9000).NumItems,0) | !Container(9000).IsUpdating</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[31900]</label>
+					<thumb>icons/sidemenu/videos.png</thumb>
+					<onclick>ActivateWindow(videos,files,return)</onclick>
+					<visible>Integer.IsGreater(Container(9000).NumItems,0) | !Container(9000).IsUpdating</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[24001]</label>
+					<thumb>icons/sidemenu/addons.png</thumb>
+					<onclick>ActivateWindow(1100)</onclick>
+					<visible>Integer.IsGreater(Container(9000).NumItems,0) | !Container(9000).IsUpdating</visible>
+				</item>
+			</content>
+		</control>
+		<control type="group">
+			<left>96</left>
+			<top>74</top>
+			<depth>DepthBars</depth>
+			<control type="group">
+				<visible>!Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)</visible>
+				<visible>Player.HasMedia + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))</visible>
+				<control type="image">
+					<top>4</top>
+					<width>32</width>
+					<height>32</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="accent_text">$VAR[NowPlayingIconVar]</texture>
+				</control>
+				<control type="label">
+					<left>38</left>
+					<width>630</width>
+					<height>38</height>
+					<font>font27</font>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$INFO[Player.Title]</label>
+				</control>
+				<control type="label">
+					<left>38</left>
+					<top>40</top>
+					<width>630</width>
+					<height>25</height>
+					<font>font12</font>
+					<textcolor>grey</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$VAR[NowPlayingSublabelVar]</label>
+					<scroll>true</scroll>
+				</control>
+			</control>
+			<control type="grouplist">
+				<orientation>horizontal</orientation>
+				<top>75</top>
+				<width>330</width>
+				<height>40</height>
+				<itemgap>8</itemgap>
+				<control type="image">
+					<width>40</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>dialogs/volume/mute.png</texture>
+					<visible>Player.Muted</visible>
+				</control>
+				<control type="image">
+					<width>25</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>icons/power.png</texture>
+					<visible>System.HasAlarm(shutdowntimer)</visible>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$INFO[System.AlarmPos]</label>
+					<visible>System.HasAlarm(shutdowntimer)</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group" id="700">
+			<left>1346</left>
+			<top>74</top>
+			<depth>DepthBars</depth>
+			<defaultcontrol>801</defaultcontrol>
+			<control type="image">
+				<left>76</left>
+				<width>228</width>
+				<height>76</height>
+				<texture colordiffuse="33FFFFFF" border="38">galaxia/pill.png</texture>
+				<visible>![Control.IsVisible(803) | Control.IsVisible(805)]</visible>
+			</control>
+			<control type="image">
+				<width>304</width>
+				<height>76</height>
+				<texture colordiffuse="33FFFFFF" border="38">galaxia/pill.png</texture>
+				<visible>Control.IsVisible(803) | Control.IsVisible(805)</visible>
+			</control>
+			<include content="GalaxiaHeaderButton">
+				<param name="id" value="803" />
+				<param name="x" value="4" />
+				<param name="icon" value="icons/now-playing/fullscreen.png" />
+				<param name="label" value="$LOCALIZE[31000]" />
+				<param name="action" value="Fullscreen" />
+				<param name="left" value="noop" />
+				<param name="right" value="801" />
+				<param name="visible" value="Player.HasMedia + !Player.IsRemote" />
+			</include>
+			<include content="GalaxiaHeaderButton">
+				<param name="id" value="805" />
+				<param name="x" value="4" />
+				<param name="icon" value="icons/now-playing/fullscreen.png" />
+				<param name="label" value="$LOCALIZE[31000]" />
+				<param name="action" value="ActivateWindow(playercontrols)" />
+				<param name="left" value="noop" />
+				<param name="right" value="801" />
+				<param name="visible" value="Player.HasMedia + Player.IsRemote + !Player.HasAudio" />
+			</include>
+			<include content="GalaxiaHeaderButton">
+				<param name="id" value="801" />
+				<param name="x" value="80" />
+				<param name="icon" value="icons/search.png" />
+				<param name="label" value="$LOCALIZE[137]" />
+				<param name="action" value="ActivateWindow(1107)" />
+				<param name="left" value="noop" />
+				<param name="right" value="802" />
+				<param name="visible" value="true" />
+			</include>
+			<include content="GalaxiaHeaderButton">
+				<param name="id" value="802" />
+				<param name="x" value="156" />
+				<param name="icon" value="icons/settings.png" />
+				<param name="label" value="$LOCALIZE[21417]" />
+				<param name="action" value="ActivateWindow(settings)" />
+				<param name="left" value="801" />
+				<param name="right" value="804" />
+				<param name="visible" value="true" />
+			</include>
+			<include content="GalaxiaHeaderButton">
+				<param name="id" value="804" />
+				<param name="x" value="232" />
+				<param name="icon" value="icons/power.png" />
+				<param name="label" value="$LOCALIZE[33060]" />
+				<param name="action" value="ActivateWindow(shutdownmenu)" />
+				<param name="left" value="802" />
+				<param name="right" value="noop" />
+				<param name="visible" value="true" />
+			</include>
+			<control type="label">
+				<left>318</left>
+				<width>160</width>
+				<height>76</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font60</font>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[System.Time(HH:mm)]</label>
+			</control>
+		</control>
+	</controls>
+</window>
