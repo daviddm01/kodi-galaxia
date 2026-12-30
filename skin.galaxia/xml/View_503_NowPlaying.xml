@@ -8,6 +8,7 @@
 			<include>Visible_Right</include>
 			<include content="ListContainer">
 				<param name="list_id" value="503" />
+				<param name="view_visible" value="!$EXP[palantir]" />
 				<param name="right" value="594" />
 				<param name="viewtype_label" value="$LOCALIZE[31000]" />
 			</include>

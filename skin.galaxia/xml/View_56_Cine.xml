@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_56_Cine">
+		<control type="panel" id="56">
+			<left>56</left>
+			<top>586</top>
+			<width>1616</width>
+			<height>494</height>
+			<orientation>vertical</orientation>
+			<scrolltime>150</scrolltime>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<viewtype label="31925">icon</viewtype>
+			<visible>$EXP[palantir] + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)]</visible>
+			<itemlayout width="224" height="324">
+				<control type="group">
+					<left>24</left>
+					<top>24</top>
+					<width>200</width>
+					<height>300</height>
+					<include content="GalaxiaArtwork">
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="art" value="$INFO[ListItem.Art(poster)]" />
+						<param name="mask" value="galaxia/mascara-cartel.png" />
+						<param name="empty_art" value="String.IsEmpty(ListItem.Art(poster))" />
+						<param name="show_fallback" value="true" />
+						<param name="label" value="$VAR[GalaxiaVideoTitle]" />
+					</include>
+					<include>GalaxiaPlaybackMarks</include>
+				</control>
+			</itemlayout>
+			<focusedlayout width="224" height="324">
+				<control type="group">
+					<left>24</left>
+					<top>24</top>
+					<width>200</width>
+					<height>300</height>
+					<animation effect="zoom" start="100" end="110" center="124,174" time="150" tween="sine" easing="out">Focus</animation>
+					<animation effect="zoom" start="110" end="100" center="124,174" time="150" tween="sine" easing="out">UnFocus</animation>
+					<include content="GalaxiaArtwork">
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="art" value="$INFO[ListItem.Art(poster)]" />
+						<param name="mask" value="galaxia/mascara-cartel.png" />
+						<param name="empty_art" value="String.IsEmpty(ListItem.Art(poster))" />
+						<param name="show_fallback" value="true" />
+						<param name="label" value="$VAR[GalaxiaVideoTitle]" />
+					</include>
+					<include>GalaxiaPlaybackMarks</include>
+					<control type="image">
+						<left>-3</left>
+						<top>-3</top>
+						<width>206</width>
+						<height>306</height>
+						<texture colordiffuse="accent_text" border="20">galaxia/marco.png</texture>
+						<visible>Control.HasFocus(56)</visible>
+					</control>
+				</control>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="GalaxiaVideoHero">
+		<control type="group">
+			<visible>Control.IsVisible(56) | Control.IsVisible(58)</visible>
+			<control type="image">
+				<left>800</left>
+				<top>0</top>
+				<width>1120</width>
+				<height>810</height>
+				<texture background="true" diffuse="galaxia/velo.png">$INFO[ListItem.Art(fanart)]</texture>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<fadetime>300</fadetime>
+				<visible>!ListItem.IsParentFolder</visible>
+			</control>
+			<control type="image">
+				<left>80</left>
+				<top>115</top>
+				<width>620</width>
+				<height>170</height>
+				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+				<aspectratio align="left">keep</aspectratio>
+				<visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>125</top>
+				<width>820</width>
+				<height>144</height>
+				<font>font52_title</font>
+				<label>$VAR[GalaxiaVideoTitle]</label>
+				<aligny>center</aligny>
+				<visible>ListItem.IsParentFolder | String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>302</top>
+				<width>900</width>
+				<height>50</height>
+				<font>font27</font>
+				<label>$INFO[ListItem.Year]$VAR[GalaxiaRating]$VAR[GalaxiaDuration]$VAR[GalaxiaGenre]</label>
+				<visible>!ListItem.IsParentFolder</visible>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>365</top>
+				<width>820</width>
+				<height>150</height>
+				<font>font27</font>
+				<label>$INFO[ListItem.Plot]</label>
+				<visible>!ListItem.IsParentFolder</visible>
+			</control>
+		</control>
+	</include>
+	<include name="GalaxiaPlaybackMarks">
+		<control type="image">
+			<right>10</right>
+			<top>10</top>
+			<width>34</width>
+			<height>34</height>
+			<texture>OverlayWatched.png</texture>
+			<aspectratio>keep</aspectratio>
+			<visible>!ListItem.IsParentFolder + Integer.IsGreater(ListItem.PlayCount,0)</visible>
+		</control>
+		<control type="progress">
+			<left>12</left>
+			<right>12</right>
+			<bottom>12</bottom>
+			<height>8</height>
+			<info>ListItem.PercentPlayed</info>
+			<texturebg colordiffuse="AA000000" border="3">progress/texturebg_white.png</texturebg>
+			<midtexture colordiffuse="accent_text" border="3">progress/texturebg_white.png</midtexture>
+			<visible>!ListItem.IsParentFolder + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+		</control>
+	</include>
+</includes>

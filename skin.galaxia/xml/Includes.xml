@@ -15,6 +15,9 @@
 	<include file="View_53_Shift.xml" />
 	<include file="View_54_InfoWall.xml" />
 	<include file="View_55_WideList.xml" />
+	<include file="View_56_Cine.xml" />
+	<include file="View_57_Menu.xml" />
+	<include file="View_58_Episodios.xml" />
 	<include file="View_503_NowPlaying.xml" />
 	<include file="View_500_Wall.xml" />
 	<include file="View_501_Banner.xml" />
@@ -38,6 +41,8 @@
 	<constant name="list_top_offset">100</constant>
 	<constant name="list_item_height">75</constant>
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)</expression>
+	<expression name="palantir">String.IsEqual(Container.PluginName,plugin.video.palantir3)</expression>
+	<expression name="palantir_rating">!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0) + !String.IsEqual(ListItem.Rating,0.0) + !String.StartsWith(ListItem.Rating,-)</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131)</expression>
 	<include name="CommonScrollbars">
 		<param name="bottom_offset">list_bottom_offset</param>
@@ -1234,8 +1239,7 @@
 		<control type="image">
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="primary_background">special://skin/extras/backgrounds/galaxia.jpg</texture>
+			<texture>colors/black.png</texture>
 		</control>
 	</include>
 	<include name="DefaultBackground">
@@ -1765,6 +1769,53 @@
 					<label>$VAR[MediaInfoListLabel2Var]</label>
 				</control>
 			</focusedlayout>
+		</definition>
+	</include>
+	<include name="GalaxiaClock">
+		<control type="label">
+			<left>1640</left>
+			<top>50</top>
+			<width>200</width>
+			<height>76</height>
+			<font>font60</font>
+			<label>$INFO[System.Time(HH:mm)]</label>
+			<align>right</align>
+			<aligny>center</aligny>
+			<shadowcolor>text_shadow</shadowcolor>
+		</control>
+	</include>
+	<include name="GalaxiaArtwork">
+		<param name="mask">galaxia/mascara-cartel.png</param>
+		<param name="show_fallback">true</param>
+		<param name="empty_art">[String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Icon)]</param>
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<texture colordiffuse="FF171717" border="16">galaxia/card.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<texture diffuse="$PARAM[mask]" background="true">$PARAM[art]</texture>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<visible>!ListItem.IsParentFolder + ![$PARAM[empty_art]]</visible>
+			</control>
+			<control type="textbox">
+				<left>12</left>
+				<right>12</right>
+				<top>8</top>
+				<bottom>8</bottom>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>font27</font>
+				<label>$PARAM[label]</label>
+				<visible>ListItem.IsParentFolder | [$PARAM[empty_art] + $PARAM[show_fallback]]</visible>
+			</control>
 		</definition>
 	</include>
 </includes>

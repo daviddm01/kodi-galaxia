@@ -485,24 +485,35 @@
 		<onback>SetFocus($PARAM[list_id],0,absolute)</onback>
 		<preloaditems>2</preloaditems>
 	</include>
-	<include name="GalaxiaCard">
-		<definition>
-			<control type="image">
-				<left>16</left>
-				<centertop>120</centertop>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<texture colordiffuse="FF1E2C40">galaxia/card.png</texture>
-			</control>
-			<control type="image">
-				<centerleft>$PARAM[center_x]</centerleft>
-				<centertop>120</centertop>
-				<width>$PARAM[art_size]</width>
-				<height>$PARAM[art_size]</height>
-				<aspectratio>keep</aspectratio>
-				<texture fallback="DefaultAddon.png">$INFO[ListItem.Art(thumb)]</texture>
-			</control>
-		</definition>
+	<include name="GalaxiaOpenSearch">
+		<onclick>SetProperty(galaxia_search,true,home)</onclick>
+		<onclick>ActivateWindow(videos,plugin://plugin.video.palantir3/?ZpZnLul2Z1xGcvMnbvRGZh9SZt9Gav8iOsFWajVGczdCI6ICdyFmbhZmIgwyJzVGbpZ2JgojI05WZ052bjJCIscyMyF2YzVnYnAiOi42bpR3YhJye03JzVCIyF2YzVnYlJHInAiOiwWczJCIscSXS9ETPN0Lb9Gb1RXrDTHIy9GcgIXYjNXdC1FMwcDZmZmZmBiUPx0TDt1JgojI09GbwJCIsADI6ISZnFGciACLn0lUPx0TD9yWvxWd016w0BicvBHIyF2YzVnQdBDM3QmZmZmZgI1TM90QbdCI6ICblJWYsJCIscyZuBnLyF2YzVnYlJ3LhlGZl12LzV2YyV3bzVmcvMjcpRnbhxWYw5yblRWa25ibpdWdsB3Lz52bkRWYvUWbvh2LvoDbhl2YlB3cnAiOi42bjlmIgwyJml2ZuQnch5WYm9yMylGduFGbhBnLvVG,return)</onclick>
+	</include>
+	<include name="GalaxiaExploreCard">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>270</width>
+			<height>110</height>
+			<texture colordiffuse="FF171717" border="16">galaxia/card.png</texture>
+		</control>
+		<control type="image">
+			<left>16</left>
+			<top>35</top>
+			<width>40</width>
+			<height>40</height>
+			<texture>$INFO[ListItem.Art(thumb)]</texture>
+			<aspectratio>keep</aspectratio>
+		</control>
+		<control type="textbox">
+			<left>69</left>
+			<top>6</top>
+			<width>188</width>
+			<height>98</height>
+			<font>font27</font>
+			<label>$INFO[ListItem.Label]</label>
+			<aligny>center</aligny>
+		</control>
 	</include>
 	<include name="GalaxiaHeaderButton">
 		<definition>
@@ -521,12 +532,12 @@
 					<focusedcolor>00000000</focusedcolor>
 					<texturefocus colordiffuse="accent_text">galaxia/circle.png</texturefocus>
 					<texturenofocus />
-					<onleft condition="Integer.IsEqual($PARAM[id],801) + Control.IsVisible(803)">803</onleft>
-					<onleft condition="Integer.IsEqual($PARAM[id],801) + Control.IsVisible(805)">805</onleft>
+					<onleft condition="Integer.IsEqual($PARAM[id],802) + Control.IsVisible(803)">803</onleft>
+					<onleft condition="Integer.IsEqual($PARAM[id],802) + Control.IsVisible(805)">805</onleft>
 					<onleft>$PARAM[left]</onleft>
 					<onright>$PARAM[right]</onright>
 					<onup>noop</onup>
-					<ondown>9000</ondown>
+					<ondown>9100</ondown>
 					<onclick>$PARAM[action]</onclick>
 				</control>
 				<control type="image">
@@ -544,7 +555,7 @@
 					<width>36</width>
 					<height>36</height>
 					<aspectratio>keep</aspectratio>
-					<texture colordiffuse="FF141C2B">$PARAM[icon]</texture>
+					<texture colordiffuse="black">$PARAM[icon]</texture>
 					<visible>Control.HasFocus($PARAM[id])</visible>
 				</control>
 			</control>

@@ -767,3 +767,111 @@ msgstr "Sistema"
 msgctxt "#31900"
 msgid "Video files"
 msgstr "Archivos de vídeo"
+
+msgctxt "#31901"
+msgid "Search for a film or series"
+msgstr "Buscar película o serie"
+
+msgctxt "#31902"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "#31903"
+msgid "Press OK and type the title"
+msgstr "Pulsa OK y escribe el título"
+
+msgctxt "#31904"
+msgid "My favourites"
+msgstr "Mis favoritos"
+
+msgctxt "#31905"
+msgid "Press OK to open"
+msgstr "Pulsa OK para abrir"
+
+msgctxt "#31906"
+msgid "No favourites yet"
+msgstr "Aún no tienes favoritos"
+
+msgctxt "#31907"
+msgid "On a film or series, press the menu button and choose Add to favourites"
+msgstr "En una película o serie, pulsa el botón de menú y elige Añadir a favoritos"
+
+msgctxt "#31908"
+msgid "Explore"
+msgstr "Explorar"
+
+msgctxt "#31909"
+msgid "Films"
+msgstr "Películas"
+
+msgctxt "#31910"
+msgid "Series"
+msgstr "Series"
+
+msgctxt "#31911"
+msgid "Continue my series"
+msgstr "Seguir mis series"
+
+msgctxt "#31912"
+msgid "Unfinished films"
+msgstr "Películas a medias"
+
+msgctxt "#31913"
+msgid "Telenovelas"
+msgstr "Telenovelas"
+
+msgctxt "#31914"
+msgid "More"
+msgstr "Más"
+
+msgctxt "#31915"
+msgid "Browse the film catalogue"
+msgstr "Explora el catálogo de películas"
+
+msgctxt "#31916"
+msgid "Browse the series catalogue"
+msgstr "Explora el catálogo de series"
+
+msgctxt "#31917"
+msgid "Pick up the series you follow"
+msgstr "Retoma las series que sigues"
+
+msgctxt "#31918"
+msgid "Resume the films you started"
+msgstr "Continúa las películas que empezaste"
+
+msgctxt "#31919"
+msgid "Browse the telenovela catalogue"
+msgstr "Explora el catálogo de telenovelas"
+
+msgctxt "#31920"
+msgid "Open all Palantir sections"
+msgstr "Abre todas las secciones de Palantir"
+
+msgctxt "#31921"
+msgid "Back"
+msgstr "Volver"
+
+msgctxt "#31922"
+msgid "Nothing here yet"
+msgstr "No hay nada aquí todavía"
+
+msgctxt "#31923"
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgctxt "#31924"
+msgid "This may take a few seconds"
+msgstr "Puede tardar unos segundos"
+
+msgctxt "#31925"
+msgid "Cinema"
+msgstr "Cine"
+
+msgctxt "#31926"
+msgid "Menu"
+msgstr "Menú"
+
+msgctxt "#31927"
+msgid "Episodes"
+msgstr "Episodios"

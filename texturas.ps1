@@ -31,9 +31,9 @@ function Write-Png($path, $width, $height, [scriptblock]$paint) {
     }
 }
 
-Write-Png (Join-Path $media 'card.png') 291 163 {
+Write-Png (Join-Path $media 'card.png') 64 64 {
     param($graphics)
-    $card = New-RoundedPath 0 0 291 163 25
+    $card = New-RoundedPath 0 0 64 64 16
     try { $graphics.FillPath([System.Drawing.Brushes]::White, $card) }
     finally { $card.Dispose() }
 }
@@ -47,36 +47,46 @@ Write-Png (Join-Path $media 'pill.png') 80 76 {
     try { $graphics.FillPath([System.Drawing.Brushes]::White, $pill) }
     finally { $pill.Dispose() }
 }
-Write-Png (Join-Path $media 'halo.png') 323 195 {
+Write-Png (Join-Path $media 'marco.png') 64 64 {
     param($graphics)
-    $ring = New-RoundedPath 14 14 295 167 27
-    try {
-        $alpha = @(3, 5, 9, 14, 23, 40)
-        for ($i = 0; $i -lt $alpha.Count; $i++) {
-            $pen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb($alpha[$i], 255, 255, 255), (28 - 4 * $i))
-            try { $graphics.DrawPath($pen, $ring) }
-            finally { $pen.Dispose() }
-        }
-        $pen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, 4)
-        try { $graphics.DrawPath($pen, $ring) }
-        finally { $pen.Dispose() }
-    } finally {
+    $ring = New-RoundedPath 2 2 60 60 18
+    $pen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, 4)
+    try { $graphics.DrawPath($pen, $ring) }
+    finally {
+        $pen.Dispose()
         $ring.Dispose()
     }
 }
 
-$galaxyPath = Join-Path $skin 'extras/backgrounds/galaxia.jpg'
-Copy-Item -LiteralPath $galaxyPath -Destination (Join-Path $skin 'resources/fanart.jpg') -Force
-$galaxy = [System.Drawing.Image]::FromFile($galaxyPath)
-try {
-    Write-Png (Join-Path $skin 'resources/icon.png') 512 512 {
+function Write-Mask($name, $width, $height) {
+    Write-Png (Join-Path $media $name) $width $height {
         param($graphics)
-        $graphics.InterpolationMode = 'HighQualityBicubic'
-        $side = [Math]::Min($galaxy.Width, $galaxy.Height)
-        $destination = [System.Drawing.Rectangle]::new(0, 0, 512, 512)
-        $graphics.DrawImage($galaxy, $destination, [int](($galaxy.Width - $side) / 2),
-            [int](($galaxy.Height - $side) / 2), $side, $side, [System.Drawing.GraphicsUnit]::Pixel)
+        $shape = New-RoundedPath 0 0 $width $height 16
+        try { $graphics.FillPath([System.Drawing.Brushes]::White, $shape) }
+        finally { $shape.Dispose() }
     }
+}
+
+Write-Mask 'mascara-cartel.png' 200 300
+Write-Mask 'mascara-episodio.png' 380 214
+
+$width = 480
+$height = 270
+$veil = [System.Drawing.Bitmap]::new($width, $height)
+try {
+    $horizontal = for ($x = 0; $x -lt $width; $x++) {
+        $t = [Math]::Min(1.0, $x / (0.55 * ($width - 1)))
+        $t * $t * (3 - 2 * $t)
+    }
+    for ($y = 0; $y -lt $height; $y++) {
+        $t = [Math]::Min(1.0, ($height - 1 - $y) / (0.35 * ($height - 1)))
+        $vertical = $t * $t * (3 - 2 * $t)
+        for ($x = 0; $x -lt $width; $x++) {
+            $alpha = [int](255 * $horizontal[$x] * $vertical)
+            $veil.SetPixel($x, $y, [System.Drawing.Color]::FromArgb($alpha, 255, 255, 255))
+        }
+    }
+    $veil.Save((Join-Path $media 'velo.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 } finally {
-    $galaxy.Dispose()
+    $veil.Dispose()
 }

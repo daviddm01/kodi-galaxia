@@ -8,6 +8,7 @@
 			<include>Visible_Right</include>
 			<include content="ListContainer">
 				<param name="list_id" value="50" />
+				<param name="view_visible" value="!$EXP[palantir]" />
 				<param name="right" value="594" />
 				<param name="viewtype_label" value="$LOCALIZE[535]" />
 			</include>
@@ -118,6 +119,7 @@
 		</control>
 	</include>
 	<include name="ListContainer">
+		<param name="view_visible">true</param>
 		<param name="left">0</param>
 		<param name="right">0</param>
 		<definition>
@@ -136,7 +138,7 @@
 				<onup>$PARAM[list_id]</onup>
 				<ondown>$PARAM[list_id]</ondown>
 				<viewtype label="$PARAM[viewtype_label]">list</viewtype>
-				<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)</visible>
+				<visible>$PARAM[view_visible] + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist)]</visible>
 				<focusedlayout height="list_item_height">
 					<control type="image">
 						<left>0</left>

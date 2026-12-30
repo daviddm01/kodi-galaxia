@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_57_Menu">
+		<control type="group">
+			<visible>Control.IsVisible(57)</visible>
+			<control type="label">
+				<left>80</left>
+				<top>120</top>
+				<width>1550</width>
+				<height>70</height>
+				<font>font52_title</font>
+				<label>$VAR[GalaxiaSectionTitle]</label>
+			</control>
+			<control type="label">
+				<left>82</left>
+				<top>184</top>
+				<width>1550</width>
+				<height>35</height>
+				<font>font27</font>
+				<label>$INFO[Container.FolderName]</label>
+				<visible>ListItem.IsParentFolder</visible>
+			</control>
+		</control>
+		<control type="panel" id="57">
+			<left>80</left>
+			<top>220</top>
+			<width>1752</width>
+			<height>860</height>
+			<orientation>vertical</orientation>
+			<scrolltime>150</scrolltime>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<viewtype label="31926">icon</viewtype>
+			<visible>$EXP[palantir] + ![Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets) | Container.Content(episodes)]</visible>
+			<itemlayout width="584" height="134">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>560</width>
+					<height>110</height>
+					<texture colordiffuse="FF171717" border="16">galaxia/card.png</texture>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>0</top>
+					<width>512</width>
+					<height>110</height>
+					<font>font32</font>
+					<label>$VAR[GalaxiaMenuLabel]</label>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+				</control>
+			</itemlayout>
+			<focusedlayout width="584" height="134">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>560</width>
+					<height>110</height>
+					<texture colordiffuse="FF171717" border="16">galaxia/card.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>560</width>
+					<height>110</height>
+					<texture colordiffuse="accent_text" border="20">galaxia/marco.png</texture>
+					<visible>Control.HasFocus(57)</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>0</top>
+					<width>512</width>
+					<height>110</height>
+					<font>font32</font>
+					<label>$VAR[GalaxiaMenuLabel]</label>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+				</control>
+			</focusedlayout>
+		</control>
+	</include>
+</includes>

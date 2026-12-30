@@ -575,11 +575,6 @@
 					<param name="id" value="309" />
 					<param name="width" value="350" />
 				</include>
-				<include content="DefaultDialogButton">
-					<param name="id" value="307" />
-					<param name="label" value="$LOCALIZE[1006]" />
-					<param name="width" value="350" />
-				</include>
 			</control>
 			<control type="panel" id="9010">
 				<centerleft>50%</centerleft>

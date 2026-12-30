@@ -781,4 +781,54 @@
 		<value condition="ListItem.IsStereoscopic">$INFO[ListItem.Duration,$LOCALIZE[180]: ][CR]$VAR[VideoCodecVar,, ]$INFO[ListItem.VideoResolution,| , ]$VAR[VideoResolutionTypeVar,, ]$VAR[VideoHDRVar,| , ]| 3D $INFO[ListItem.VideoAspect,| ,:1 ]$VAR[AudioCodecVar,| , ]$VAR[AudioChannelsVar]</value>
 		<value>$INFO[ListItem.Duration,$LOCALIZE[180]: ][CR]$VAR[VideoCodecVar,, ]$INFO[ListItem.VideoResolution,| , ]$VAR[VideoResolutionTypeVar,, ]$VAR[VideoHDRVar,| , ]$INFO[ListItem.VideoAspect,| ,:1 ]$VAR[AudioCodecVar,| , ]$VAR[AudioChannelsVar]</value>
 	</variable>
+	<variable name="GalaxiaFavouriteArt">
+		<value condition="!String.IsEmpty(Container(9000).ListItem.Art(thumb))">$INFO[Container(9000).ListItem.Art(thumb)]</value>
+		<value>$INFO[Container(9000).ListItem.Icon]</value>
+	</variable>
+	<variable name="GalaxiaFavouriteCardArt">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="GalaxiaHomeTitle">
+		<value condition="Control.HasFocus(9000)">$INFO[Container(9000).ListItem.Label]</value>
+		<value condition="Control.HasFocus(9001)">$LOCALIZE[31902]</value>
+		<value condition="Control.HasFocus(9002)">$INFO[Container(9002).ListItem.Label]</value>
+		<value condition="Control.HasFocus(802)">$LOCALIZE[21417]</value>
+		<value condition="Control.HasFocus(804)">$LOCALIZE[33060]</value>
+		<value condition="Control.HasFocus(803) | Control.HasFocus(805)">$LOCALIZE[31000]</value>
+	</variable>
+	<variable name="GalaxiaHomeSubtitle">
+		<value condition="Control.HasFocus(9000)">$LOCALIZE[31905]</value>
+		<value condition="Control.HasFocus(9001)">$LOCALIZE[31903]</value>
+		<value condition="Control.HasFocus(9002)">$INFO[Container(9002).ListItem.Label2]</value>
+	</variable>
+	<variable name="GalaxiaRating">
+		<value condition="$EXP[palantir_rating] + !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Rating, · ]</value>
+		<value condition="$EXP[palantir_rating]">$INFO[ListItem.Rating]</value>
+	</variable>
+	<variable name="GalaxiaDuration">
+		<value condition="!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating]">$INFO[ListItem.Duration, · ]</value>
+		<value>$INFO[ListItem.Duration]</value>
+	</variable>
+	<variable name="GalaxiaGenre">
+		<value condition="!String.IsEmpty(ListItem.Year) | $EXP[palantir_rating] | !String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Genre, · ]</value>
+		<value>$INFO[ListItem.Genre]</value>
+	</variable>
+	<variable name="GalaxiaVideoTitle">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31921]</value>
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="GalaxiaMenuLabel">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31921]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="GalaxiaSectionTitle">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31921]</value>
+		<value>$INFO[Container.FolderName]</value>
+	</variable>
+	<variable name="GalaxiaSearchIconColor">
+		<value condition="Control.HasFocus(9001)">black</value>
+		<value>white</value>
+	</variable>
 </includes>

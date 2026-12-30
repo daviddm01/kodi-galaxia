@@ -925,3 +925,111 @@ msgstr ""
 msgctxt "#31900"
 msgid "Video files"
 msgstr ""
+
+msgctxt "#31901"
+msgid "Search for a film or series"
+msgstr ""
+
+msgctxt "#31902"
+msgid "Search"
+msgstr ""
+
+msgctxt "#31903"
+msgid "Press OK and type the title"
+msgstr ""
+
+msgctxt "#31904"
+msgid "My favourites"
+msgstr ""
+
+msgctxt "#31905"
+msgid "Press OK to open"
+msgstr ""
+
+msgctxt "#31906"
+msgid "No favourites yet"
+msgstr ""
+
+msgctxt "#31907"
+msgid "On a film or series, press the menu button and choose Add to favourites"
+msgstr ""
+
+msgctxt "#31908"
+msgid "Explore"
+msgstr ""
+
+msgctxt "#31909"
+msgid "Films"
+msgstr ""
+
+msgctxt "#31910"
+msgid "Series"
+msgstr ""
+
+msgctxt "#31911"
+msgid "Continue my series"
+msgstr ""
+
+msgctxt "#31912"
+msgid "Unfinished films"
+msgstr ""
+
+msgctxt "#31913"
+msgid "Telenovelas"
+msgstr ""
+
+msgctxt "#31914"
+msgid "More"
+msgstr ""
+
+msgctxt "#31915"
+msgid "Browse the film catalogue"
+msgstr ""
+
+msgctxt "#31916"
+msgid "Browse the series catalogue"
+msgstr ""
+
+msgctxt "#31917"
+msgid "Pick up the series you follow"
+msgstr ""
+
+msgctxt "#31918"
+msgid "Resume the films you started"
+msgstr ""
+
+msgctxt "#31919"
+msgid "Browse the telenovela catalogue"
+msgstr ""
+
+msgctxt "#31920"
+msgid "Open all Palantir sections"
+msgstr ""
+
+msgctxt "#31921"
+msgid "Back"
+msgstr ""
+
+msgctxt "#31922"
+msgid "Nothing here yet"
+msgstr ""
+
+msgctxt "#31923"
+msgid "Loading…"
+msgstr ""
+
+msgctxt "#31924"
+msgid "This may take a few seconds"
+msgstr ""
+
+msgctxt "#31925"
+msgid "Cinema"
+msgstr ""
+
+msgctxt "#31926"
+msgid "Menu"
+msgstr ""
+
+msgctxt "#31927"
+msgid "Episodes"
+msgstr ""

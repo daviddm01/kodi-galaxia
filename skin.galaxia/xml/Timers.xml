@@ -15,4 +15,10 @@
         <reset>Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)</reset>
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(1109_topbaroverlay),5) | Player.Playing</stop>
     </timer>
+    <timer>
+        <name>galaxia_search</name>
+        <start>!String.IsEmpty(Window(home).Property(galaxia_search)) + Window.IsActive(virtualkeyboard)</start>
+        <stop>Window.IsVisible(home) | [Window.IsActive(videos) + !System.HasActiveModalDialog + String.IsEmpty(Container.PluginName) + Integer.IsGreater(Container.NumItems,0)]</stop>
+        <onstop condition="Window.IsActive(videos) + !System.HasActiveModalDialog + String.IsEmpty(Container.PluginName) + Integer.IsGreater(Container.NumItems,0)">ActivateWindow(home)</onstop>
+    </timer>
 </timers>

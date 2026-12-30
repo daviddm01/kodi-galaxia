@@ -10,6 +10,6 @@ You can find the license details here: <https://www.gnu.org/licenses/gpl-2.0>.
 
 Galaxia es una versión modificada de Estuary bajo las mismas licencias.
 
-Fotografía de la galaxia NGC 3274: ESA/Hubble & NASA, D. Calzetti.
+Fotografía de la galaxia NGC 3274 utilizada en el icono y el fanart del add-on: ESA/Hubble & NASA, D. Calzetti.
 Imagen GSFC_20171208_Archive_e000158 de images.nasa.gov, recortada y redimensionada.
 https://images.nasa.gov/details/GSFC_20171208_Archive_e000158

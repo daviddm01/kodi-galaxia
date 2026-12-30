@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_58_Episodios">
+		<control type="list" id="58">
+			<left>56</left>
+			<top>586</top>
+			<width>1816</width>
+			<height>368</height>
+			<orientation>horizontal</orientation>
+			<scrolltime>150</scrolltime>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onup>noop</onup>
+			<ondown>noop</ondown>
+			<viewtype label="31927">list</viewtype>
+			<visible>$EXP[palantir] + Container.Content(episodes)</visible>
+			<itemlayout width="424" height="368">
+				<control type="group">
+					<left>24</left>
+					<top>24</top>
+					<width>380</width>
+					<height>214</height>
+					<include content="GalaxiaArtwork">
+						<param name="width" value="380" />
+						<param name="height" value="214" />
+						<param name="art" value="$INFO[ListItem.Thumb]" />
+						<param name="mask" value="galaxia/mascara-episodio.png" />
+						<param name="empty_art" value="String.IsEmpty(ListItem.Thumb)" />
+						<param name="show_fallback" value="false" />
+						<param name="label" value="$VAR[GalaxiaVideoTitle]" />
+					</include>
+					<include>GalaxiaPlaybackMarks</include>
+				</control>
+				<control type="textbox">
+					<left>24</left>
+					<top>256</top>
+					<width>380</width>
+					<height>80</height>
+					<font>font27</font>
+					<label>$VAR[GalaxiaVideoTitle]</label>
+					<visible>!ListItem.IsParentFolder</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout width="424" height="368">
+				<control type="group">
+					<left>24</left>
+					<top>24</top>
+					<width>380</width>
+					<height>214</height>
+					<animation effect="zoom" start="100" end="110" center="214,131" time="150" tween="sine" easing="out">Focus</animation>
+					<animation effect="zoom" start="110" end="100" center="214,131" time="150" tween="sine" easing="out">UnFocus</animation>
+					<include content="GalaxiaArtwork">
+						<param name="width" value="380" />
+						<param name="height" value="214" />
+						<param name="art" value="$INFO[ListItem.Thumb]" />
+						<param name="mask" value="galaxia/mascara-episodio.png" />
+						<param name="empty_art" value="String.IsEmpty(ListItem.Thumb)" />
+						<param name="show_fallback" value="false" />
+						<param name="label" value="$VAR[GalaxiaVideoTitle]" />
+					</include>
+					<include>GalaxiaPlaybackMarks</include>
+					<control type="image">
+						<left>-3</left>
+						<top>-3</top>
+						<width>386</width>
+						<height>220</height>
+						<texture colordiffuse="accent_text" border="20">galaxia/marco.png</texture>
+						<visible>Control.HasFocus(58)</visible>
+					</control>
+				</control>
+				<control type="textbox">
+					<left>24</left>
+					<top>256</top>
+					<width>380</width>
+					<height>80</height>
+					<font>font27</font>
+					<label>$VAR[GalaxiaVideoTitle]</label>
+					<visible>!ListItem.IsParentFolder</visible>
+				</control>
+			</focusedlayout>
+		</control>
+	</include>
+</includes>

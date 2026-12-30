@@ -21,7 +21,7 @@
       </assets>
     </extension>
   </addon>
-  <addon id="skin.galaxia" version="1.0.1" name="Galaxia" provider-name="daviddm01, basado en Estuary (phil65, Ichabod Fletchman)">
+  <addon id="skin.galaxia" version="1.1.0" name="Galaxia" provider-name="daviddm01, basado en Estuary (phil65, Ichabod Fletchman)">
     <requires>
       <import addon="xbmc.gui" version="5.17.0" />
     </requires>
@@ -43,10 +43,10 @@
         <icon>resources/icon.png</icon>
         <fanart>resources/fanart.jpg</fanart>
       </assets>
-      <summary lang="es_ES">Inicio con una fila de tarjetas sobre una galaxia en movimiento.</summary>
-      <summary lang="en_GB">Home screen with a row of cards over a moving galaxy.</summary>
-      <description lang="es_ES">Skin para la tele con fondo de galaxia, tarjetas grandes y foco dorado. Versión modificada de Estuary.</description>
-      <description lang="en_GB">TV skin with a galaxy background, large cards and golden focus. Modified version of Estuary.</description>
+      <summary lang="es_ES">Favoritos y acceso directo a Palantir 3 desde el inicio.</summary>
+      <summary lang="en_GB">Favourites and direct access to Palantir 3 from Home.</summary>
+      <description lang="es_ES">Skin para Kodi 21 basado en Estuary, con fondo negro, foco dorado y vistas de películas, series y episodios de Palantir 3. Diseñado para usar con el mando.</description>
+      <description lang="en_GB">Kodi 21 skin based on Estuary, with a black background, gold focus and dedicated views for Palantir 3 films, series and episodes. Designed for remote control.</description>
     </extension>
   </addon>
 </addons>
